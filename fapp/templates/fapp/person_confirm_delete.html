@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Delete Person</title></head>
+<body>
+  <h1>Delete "{{ person.name }}"?</h1>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Yes, delete</button>
+    <a class="btn" href="{% url 'person_list' %}">Cancel</a>
+  </form>
+</body>
+</html>

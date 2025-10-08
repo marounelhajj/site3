@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>People</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; }
+    form { margin-bottom: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 8px; }
+    th { background: #f5f5f5; text-align: left; }
+    .btn { padding: 6px 10px; border: 1px solid #bbb; background:#fafafa; cursor:pointer; }
+    .btn-primary { border-color:#167; }
+    .btn-danger { border-color:#a33; }
+  </style>
+</head>
+<body>
+  <h1>People</h1>
+
+  <!-- CREATE -->
+  <h2>Add Person</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Create</button>
+  </form>
+
+  <!-- READ (list) -->
+  <h2>All Persons</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Name</th><th>Address</th><th>Profession</th><th>Tel</th><th>Email</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in people %}
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.address }}</td>
+          <td>{{ p.profession }}</td>
+          <td>{{ p.tel_number }}</td>
+          <td>{{ p.email }}</td>
+          <td>
+            <!-- UPDATE -->
+            <a class="btn" href="{% url 'person_update' p.id %}">Edit</a>
+
+            <!-- DELETE -->
+            <form method="post" action="{% url 'person_delete' p.id %}" style="display:inline">
+              {% csrf_token %}
+              <button class="btn btn-danger" type="submit"
+                onclick="return confirm('Delete this person?');">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="7">No people yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
